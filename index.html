@@ -226,7 +226,12 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .newcards .mini:nth-child(2){animation-delay:.12s}.newcards .mini:nth-child(3){animation-delay:.24s}
 
 /* celebraciones */
-#fest{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;text-align:center;color:#fff;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#4a3510 0%,#1d1405 55%,#0b0803 100%);animation:festin .45s ease both}
+#fest{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:24px 20px;text-align:center;color:#fff;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 50% 38%,#4a3510 0%,#1d1405 55%,#0b0803 100%);animation:festin .45s ease both}
+#fest>.fx{position:fixed;top:10px;right:10px;z-index:3;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(0,0,0,.35);color:#fff;font:700 22px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
+#fest>.fx:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#fest .fcard,#fest .fstage{margin-top:auto}#fest .fbt{margin-bottom:auto}
+#fest .fcard{width:min(230px,56vw,34vh)}#fest.pc .fcard{width:min(200px,52vw,32vh)}#fest .fstage{width:min(220px,58vw,34vh)}
+@media (max-height:640px){#fest{padding:14px 20px}#fest h2{margin:10px 0 4px}#fest p{margin:0 0 10px}#fest .fbt{gap:8px}}
 #fest.dia{background:radial-gradient(ellipse at 50% 38%,#12466a 0%,#0a2238 55%,#040c16 100%)}
 @keyframes festin{from{opacity:0}to{opacity:1}}
 #fest .frays{position:absolute;left:50%;top:38%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(from 0deg,rgba(255,214,102,.22) 0 7deg,transparent 7deg 20deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 42%);mask-image:radial-gradient(circle,#000 0,transparent 42%);animation:festspin 40s linear infinite}
@@ -325,7 +330,7 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .cat{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-weight:600;cursor:pointer;font-size:14px}
 .cat.sel{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .cat:disabled{cursor:default}
-.sheet{position:fixed;inset:0;background:rgba(10,14,25,.6);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding:16px}
+.sheet{position:fixed;inset:0;background:rgba(10,14,25,.6);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding:16px;overflow-y:auto}
 .sheet .card{max-width:420px;width:100%}
 
 /* Resultado */
@@ -576,6 +581,7 @@ details.more[open]{padding-bottom:10px}
 .dom .mb em{font-style:normal;font-weight:700;color:var(--ink)}
 .hipairs{background:var(--surface2);border-radius:12px;padding:8px 12px}.hipairs summary{cursor:pointer;font-weight:700;font-size:14px;min-height:28px}.hipairs .rsel{margin-top:8px}
 .rubhd{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;padding:0;min-height:44px;cursor:pointer}.rubhd:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:8px}.rubch{flex:none;width:28px;height:28px;color:var(--muted)}.rubch .ic{width:28px;height:28px}
+.csec{content-visibility:auto;contain-intrinsic-size:auto 560px}
 .rtabs{margin:2px 0}
 .rtabs button[data-v=err]{color:var(--miss)}
 .rtabs button[data-v=err][aria-selected=true]{background:var(--miss-bg);color:var(--miss);box-shadow:inset 0 0 0 1.5px var(--miss)}
@@ -1398,7 +1404,7 @@ function viewCards(){
   var body='';
   if(sel==='all'){
     secs.forEach(function(x){var l=x.l.filter(match);if(!l.length)return;var n=x.l.filter(own).length;
-      body+='<section class="stack'+(x.au?' auth':'')+'"'+(x.au?' style="--cl:'+META[x.id].l+';--cd:'+META[x.id].d+'"':'')+'><div class="row">'+(x.au?portrait(x.id,32):'')+'<h2 style="font-size:17px" class="grow">'+h(x.au?A[x.id].ficha.nombre:x.full)+'</h2><span class="small muted">'+n+'/'+x.l.length+'</span></div><div class="cgrid">'+l.map(cdMini).join('')+'</div></section>';});
+      body+='<section class="stack csec'+(x.au?' auth':'')+'"'+(x.au?' style="--cl:'+META[x.id].l+';--cd:'+META[x.id].d+'"':'')+'><div class="row">'+(x.au?portrait(x.id,32):'')+'<h2 style="font-size:17px" class="grow">'+h(x.au?A[x.id].ficha.nombre:x.full)+'</h2><span class="small muted">'+n+'/'+x.l.length+'</span></div><div class="cgrid">'+l.map(cdMini).join('')+'</div></section>';});
     if(!body)body='<div class="card"><p>'+(st==='got'?'Todavía no tienes cartas. Supera niveles para conseguirlas.':'¡Las tienes todas!')+'</p></div>';
   }else{
     var x=secs.filter(function(y){return y.id===sel;})[0],l=x.l.filter(match),n=x.l.filter(own).length;
@@ -2800,7 +2806,7 @@ function festShow(kind){
     b1='<button class="btn" data-fest="see" data-focus>Ver la carta</button>';b2='<button class="btn ghost" data-fest="close">Seguir</button>';
   }
   var d=document.createElement('div');d.id='fest';d.className=kind==='crown'?'cr':(kind==='card'?'pc':'dia');if(cid)d.setAttribute('data-cid',cid);d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','festt');d.setAttribute('data-kind',kind);
-  d.innerHTML='<div class="frays" aria-hidden="true"></div>'+sp+mid+'<h2 id="festt">'+tit+'</h2><p>'+txt+'</p><div class="fbt">'+b1+b2+'</div>';
+  d.innerHTML='<button class="fx" data-fest="close" aria-label="Cerrar">\u00d7</button><div class="frays" aria-hidden="true"></div>'+sp+mid+'<h2 id="festt">'+tit+'</h2><p>'+txt+'</p><div class="fbt">'+b1+b2+'</div>';
   document.body.appendChild(d);
   try{document.getElementById('app').setAttribute('inert','');}catch(e){}
   festSound(kind==='card');
@@ -3391,8 +3397,16 @@ function viewResult(){
    rankHtml+cardsHtml+med+nextLv+again+retry+'<button class="btn block ghost" data-act="tab" data-v="'+(r.mode==='level'?'author':'home')+'" '+(r.mode==='level'?'data-a="'+r.aid+'"':'')+'>'+(r.mode==='level'?'Volver al camino':'Ir al inicio')+'</button>'+wrong+'</div>';
 }
 
-function render(){
+function renderFail(e){
+  var root=document.getElementById('app');
+  try{var f=document.getElementById('fest');if(f&&f.parentNode)f.parentNode.removeChild(f);root.removeAttribute('inert');}catch(x){}
+  try{console.error(e);}catch(x){}
+  try{root.innerHTML='<div class="wrap stack"><div class="card stack" role="alert"><h1 class="title" style="font-size:22px">Algo ha fallado al mostrar esta pantalla</h1><p class="muted">Tu progreso está a salvo. Pulsa el botón para volver al inicio; si vuelve a ocurrir, recarga la página.</p><button class="btn" data-act="recover">Volver al inicio</button><button class="btn ghost" onclick="location.reload()">Recargar la página</button><p class="small muted">Detalle técnico (por si se lo quieres enseñar al profesor): '+h(String(e&&e.message||e).slice(0,160))+'</p></div></div>';}catch(x){}
+}
+function render(){try{renderMain();}catch(e){renderFail(e);}}
+function renderMain(){
   var root=document.getElementById('app'),html='';
+  if(!document.getElementById('fest')){try{root.removeAttribute('inert');}catch(x){}}
   if(!S.onboarded&&ui.view!=='onboard'){ui.view='onboard';}
   switch(ui.view){
     case 'onboard':html=viewOnboard();break;
@@ -3480,6 +3494,7 @@ document.getElementById('app').addEventListener('click',function(e){
     case 'psave':{var cs=codeFor(D.k);if(!cs)break;var nm=cdSlug(repName()||'alumno'),fn=(D.k==='i'?'informe-':'resultado-')+nm+'.txt';cdToast(saveTextFile(fn,cs)?'Archivo guardado en tus descargas.':'Este navegador no permite guardar desde aquí. Copia el código.');break;}
     case 'pshare':{var sh=codeFor(D.k);if(!sh)break;try{navigator.share({title:D.k==='i'?'Informe de Filosofía PAU':'Resultado de reto',text:sh}).catch(function(){});}catch(er){}break;}
     case 'rubtog':ui.rub=!ui.rub;render();break;
+    case 'recover':stopTimer();ui={view:'home'};render();window.scrollTo(0,0);break;
     case 'mkhint':ui.mkh=!ui.mkh;render();break;
     case 'mkrev':ui.mkr=ui.mkr===false;render();break;
     case 'rmode':ui.rmode=D.v;render();break;
